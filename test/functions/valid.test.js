@@ -43,4 +43,8 @@ test('valid(v)', t => {
   t.is(valid('*'), '*');
   t.is(valid('1.*'), '1.*');
   t.is(valid('1.2.*'), '1.2.*');
+
+  t.is(valid('  1.022-Beta'), '1.022-Beta');
+  t.is(valid('1.0+A'), '1.0+A');
+  t.is(valid('1.0.0+A'), '1.0.0+A');
 });

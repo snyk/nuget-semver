@@ -17,6 +17,13 @@ test('compare(v1, v2): 0 if v1 == v2', t => {
   t.is(compare('1.1.0.RELEASE', '1.1.0'), 0);
 });
 
+test('compare(v1, v2): ignores build metadata and compares prerelease identifiers', t => {
+  t.is(compare('1.0.0', '1.0.0+beta'), 0);
+  t.is(compare('1.0.0+beta', '1.0.0'), 0);
+  t.is(compare('1.2.3-1.9', '1.2.3-1.50'), -1);
+  t.is(compare('1.2.3-A.999999', '1.2.3-A.56-2'), -1);
+});
+
 test('compare(v1, v2): 1 if v1 > v2', t => {
   t.is(compare('2', '1'), 1);
   t.is(compare('1.2', '1.1'), 1);

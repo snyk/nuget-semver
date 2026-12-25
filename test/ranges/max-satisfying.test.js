@@ -16,6 +16,7 @@ test('maxSatisfying(versions, range)', t => {
   t.is(maxSatisfying(['11.0.1', '11.0.2', '12.0.1-beta1', '12.0.1-beta2',], '11.0.2'), '12.0.1-beta2');
 
   t.is(maxSatisfying(['1.2.3', '1.2.4'], '[3.2,)'), null);
+  t.is(maxSatisfying(['1.2.3-1.9', '1.2.3-1.50'], '[1.2.3-1.0, 2.0.0)'), '1.2.3-1.50');
 
   // verify * matching
   const versions = [
